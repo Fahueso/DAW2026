@@ -1,9 +1,6 @@
 package UD4;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.Scanner;
+import java.util.*;
 
 public class Temperaturas {
     public static void main(String[] args) {
@@ -46,6 +43,42 @@ public class Temperaturas {
         sc.close();
     }
 
+    private static void estadisticasTemperaturas(List<Integer> arr) {
+        //System.out.println(Collections.max(arr));
+        //System.out.println(Collections.min(arr));
+        if ((arr != null) && (!arr.isEmpty())){
+            int maximo = arr.get(0);
+            int minimo = arr.get(0);
+
+            for (int num : arr) {
+                if (num > maximo) {
+                    maximo = num;
+                }
+                if (num < minimo) {
+                    minimo = num;
+                }
+            }
+
+            System.out.println("Máximo: " + maximo);
+            System.out.println("Mínimo: " + minimo);
+        } else{
+            System.out.println("Estaba vacío");
+        }
+
+    }
+
+    private static void anyadirTemperaturas(Scanner sc, Random rd, List<Integer> arr) {
+        int cantidad = leerEntero(sc, "Cuántas temperaturas quieres?");
+        for (int i=0; i<cantidad; i++){
+            arr.add(rd.nextInt(0,21)); //por ejemplo de  0 a 20
+        }
+    }
+
+    private static void listarTemperaturas(List<Integer> arr) {
+        System.out.println("\n=== TEMPERATURAS REGISTRADA ===");
+        System.out.println(arr);
+    }
+
     public static void imprimirMenu() {
         System.out.println("\n=== MENÚ PRINCIPAL ===");
         System.out.println("1. Añadir temperaturas");
@@ -73,4 +106,27 @@ public class Temperaturas {
         return numero;
     }
 
+    private static boolean leerSiNo(Scanner sc, String mensaje) {
+        boolean valido = false;
+        boolean resultado = false;
+
+        while (!valido) {
+            System.out.println(mensaje + " (S/N)");
+            String respuesta = sc.nextLine().trim();
+
+            if (respuesta.equalsIgnoreCase("s") || respuesta.equalsIgnoreCase("si") || respuesta.equalsIgnoreCase("sí")) {
+                resultado = true;
+                valido = true;
+            } else if (respuesta.equalsIgnoreCase("n") || respuesta.equalsIgnoreCase("no")) {
+                resultado = false;
+                valido = true;
+            } else {
+                System.out.println("Error: Por favor, responde con 'S' o 'N'.");
+            }
+        }
+
+        return resultado;
+    }
+
 }
+
