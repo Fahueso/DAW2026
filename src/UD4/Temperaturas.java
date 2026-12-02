@@ -43,6 +43,20 @@ public class Temperaturas {
         sc.close();
     }
 
+    private static void eliminarRepetidos(Scanner sc, List<Integer> arr) {
+        // Set<Integer> conjunto = new HashSet<>(arr);
+        //arr.clear();
+        //arr.addAll(conjunto)
+        Set<Integer> conjunto = new HashSet<>();
+        for (int elemento:arr)
+            conjunto.add(elemento);
+        arr.clear();
+        for (int elemento:conjunto){
+            arr.add(elemento);
+        }
+
+    }
+
     private static void estadisticasTemperaturas(List<Integer> arr) {
         //System.out.println(Collections.max(arr));
         //System.out.println(Collections.min(arr));
