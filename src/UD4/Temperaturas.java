@@ -50,9 +50,16 @@ public class Temperaturas {
         Set<Integer> conjunto = new HashSet<>();
         for (int elemento:arr)
             conjunto.add(elemento);
-        arr.clear();
-        for (int elemento:conjunto){
-            arr.add(elemento);
+
+        if (conjunto.size()<arr.size()) { //hay elementos repetidos{
+            if (leerSiNo(sc, "Eliminar repetidos")) {
+                arr.clear();
+                for (int elemento : conjunto) {
+                    arr.add(elemento);
+                }
+            }
+        } else {
+            System.out.println("No hay elementos repetidos");
         }
 
     }
