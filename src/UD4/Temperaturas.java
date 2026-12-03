@@ -43,6 +43,26 @@ public class Temperaturas {
         sc.close();
     }
 
+    private static void mostrarFrecuencias(List<Integer> temp) {
+        if (temp.isEmpty()){
+            System.out.println("No se ha guardado ninguna temperaturas.");
+        }else {
+            HashMap<Integer, Integer> mapa = new HashMap<>();
+            for (int temperatura : temp) {
+                int valor;
+                if (mapa.containsKey(temperatura)){
+                    valor = mapa.get(temperatura);
+                    valor ++;
+                } else {
+                    valor = 1;
+                }
+                mapa.put(temperatura, valor);
+            }
+            System.out.println(mapa);
+        }
+        
+    }
+
     private static void eliminarRepetidos(Scanner sc, List<Integer> arr) {
         // Set<Integer> conjunto = new HashSet<>(arr);
         //arr.clear();
@@ -108,7 +128,6 @@ public class Temperaturas {
         System.out.println("4. Eliminar temperaturas repetidas");
         System.out.println("5. Estadísticas");
         System.out.println("6. Salir");
-        System.out.print("Elige una opción: ");
     }
 
     private static String leerCadena(Scanner sc, String mensaje) {
