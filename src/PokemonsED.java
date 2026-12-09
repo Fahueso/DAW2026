@@ -11,6 +11,9 @@ public class PokemonsED {
         pokedex.add("Charmander");
         pokedex.add("Bulbasur");
         pokedex.add("Squirtle");
+        pokedex.add("Pikachu");
+        pokedex.add("Eevee");
+        pokedex.add("Geodude");
 
 //        opcion 2 -> A partir de un array, con el método addAll de Collection
 //        Set<String> pokedex = new HashSet<>();
@@ -34,23 +37,36 @@ public class PokemonsED {
         historial.add("Capturado un Charmander de 150 PS");
 
         //Evento de coger un pokemon aleatorio con ps aleatorio en entre 50 y 200
-        int psAleatorio = rd.nextInt(50,201);
-        int pokemonAleatorio = rd.nextInt(0, pokedex.size());
-        List<String> pokedexList = new ArrayList<>();
-        pokedexList.addAll(pokedex);
-        String pokemonCapturar = pokedexList.get(pokemonAleatorio);
 
-        //codigo mejorable
-        if (pokemons.containsKey(pokemonCapturar)) {
-            psMaxActual = pokemons.get(pokemonCapturar);
-            if (psMaxActual < psAleatorio) {
-                pokemons.put(pokemonCapturar, psAleatorio); //actualizará
+        for (int i=0;i<50;i++) {
+            int psAleatorio = rd.nextInt(50, 201);
+            int pokemonAleatorio = rd.nextInt(0, pokedex.size());
+            List<String> pokedexList = new ArrayList<>();
+            pokedexList.addAll(pokedex);
+            String pokemonCapturar = pokedexList.get(pokemonAleatorio);
+
+            //codigo mejorable
+            if (pokemons.containsKey(pokemonCapturar)) {
+                psMaxActual = pokemons.get(pokemonCapturar);
+                if (psMaxActual < psAleatorio) {
+                    pokemons.put(pokemonCapturar, psAleatorio); //actualizará
+                }
+            } else {
+                pokemons.put(pokemonCapturar, psAleatorio); //insertará
             }
-        } else {
-            pokemons.put(pokemonCapturar, psAleatorio); //insertará
+
+            historial.add("Capturado un " + pokemonCapturar + " de " +  psAleatorio + " PS");
+
         }
 
-        historial.add("Capturado un " + pokemonCapturar + " de " +  psAleatorio + " PS");
+        // imprimir el historial
+        System.out.println(historial);
+
+        //imprimir todos nuestros pokemons con su PS
+
+        for(Map.Entry<String, Integer> pokemon: pokemons.entrySet()){
+            System.out.println(pokemon.getKey() + " -> " + pokemon.getValue());
+        }
 
 
 
