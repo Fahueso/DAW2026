@@ -4,22 +4,37 @@ package UD5;
 public class Personaje {
 
     // ATRIBUTOS (Estado - Datos)
-    String nombre;
-    int vida;
-    int nivel;
+    private String nombre;
+    private int vida;
+    private int nivel;
 
     // MÉTODOS (Comportamiento - Acciones)
-    void saludar() {
+    public void saludar() {
         System.out.println("¡Hola! Soy " + nombre + " y tengo vida " + vida + " y tengo nivel " + nivel);
     }
 
-    void alimentarse(int puntos){
+    public void alimentarse(int puntos){
         vida+=puntos;
     }
-    void recibirDano(int puntos){
+    public void recibirDano(int puntos){
         vida-=puntos;
+        if (vida <= 0) {
+            vida = 0; // No dejamos que sea negativa
+            System.out.println("[MUERTE] " + nombre + " ha sido derrotado.");
+        } else {
+            System.out.println("[DAÑO] " + nombre + " ha recibido " + puntos + " de daño. Vida restante: " + vida);
+        }
     }
-    void subirNivel(){
+    public void subirNivel(){
         nivel++;
+    }
+    public void cambiarNombre(String nombre){
+        this.nombre = nombre;
+    }
+    public void establecerVida(int nuevaVida){
+        if (nuevaVida >0)
+            this.vida = nuevaVida;
+        else
+            System.out.println("vida incorrecta. No actualizamos");
     }
 }
