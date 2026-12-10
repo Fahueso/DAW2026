@@ -10,6 +10,16 @@ public class Personaje {
 
     // MÉTODOS (Comportamiento - Acciones)
     void saludar() {
-        System.out.println("¡Hola! Soy " + nombre + " y tengo nivel " + nivel);
+        System.out.println("¡Hola! Soy " + nombre + " y tengo vida " + vida + " y tengo nivel " + nivel);
+    }
+
+    void alimentarse(int puntos){
+        vida+=puntos;
+    }
+    void recibirDano(int puntos){
+        vida-=puntos;
+    }
+    void subirNivel(){
+        nivel++;
     }
 }

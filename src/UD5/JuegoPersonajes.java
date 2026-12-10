@@ -12,6 +12,11 @@ public class JuegoPersonajes {
         p2.vida=200;
         p1.saludar();
         p2.saludar();
+        p1.alimentarse(50);
+        p2.recibirDano(20);
+        p1.subirNivel();
+        p1.saludar();
+        p2.saludar();
 
     }
 }
