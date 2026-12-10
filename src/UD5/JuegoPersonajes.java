@@ -1,5 +1,8 @@
 package UD5;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class JuegoPersonajes {
     static void main() {
         Personaje p1 = new Personaje();
@@ -17,6 +20,15 @@ public class JuegoPersonajes {
         p1.subirNivel();
         p1.saludar();
         p2.saludar();
+
+        System.out.println("Saludando desde un arraylist");
+        List<Personaje> personajes = new ArrayList<>();
+        personajes.add(p1);
+        personajes.add(p2);
+        for (Personaje personaje:personajes){
+            personaje.saludar(); //Saludará primero el Heroe1, y luego el Orco1
+        }
+
 
     }
 }
