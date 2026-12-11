@@ -20,6 +20,14 @@ public class Pokemon {
         this.shiny = rd.nextBoolean();
     }
 
+    public int getPs() {
+        return ps;
+    }
+
+    public boolean isShiny() {
+        return shiny;
+    }
+
     public void saludar(){
         System.out.println("Soy el pokemon " + nombre + " y tengo de vida " +
                 ps + " y tengo de ataque " + attk + " y son shiny? " + shiny);

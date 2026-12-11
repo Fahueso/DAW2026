@@ -9,6 +9,8 @@ public class JuegoPokemon {
         for (int i=0;i<50;i++){
             Pokemon pokemonNuevo = new Pokemon();
             pokemonNuevo.saludar();
+            System.out.println(pokemonNuevo.getPs() + " - " + pokemonNuevo.isShiny());
+
             misPokemon.add(pokemonNuevo);
         }
 
