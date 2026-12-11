@@ -25,6 +25,7 @@ public class Pokemon {
     }
 
     public boolean isShiny() {
+
         return shiny;
     }
 
