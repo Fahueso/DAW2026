@@ -1,24 +1,35 @@
 package UD5;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
 public class Pokemon {
-    private String nombre;
-    private int ps;
-    private int attk;
-    private boolean shiny;
+    Random rd = new Random();
+    String[] pokemonsIniciales = {"Charmander", "Bulbasur", "Squirtle"};
+
+    private String nombre = pokemonsIniciales[rd.nextInt(0,3)];;
+    private int ps =  rd.nextInt(50,201);
+    private int attk = rd.nextInt(20,201);
+    private boolean shiny = rd.nextBoolean();
+    private String alias = "No establecido";
 
     public Pokemon() {
-        Random rd = new Random();
 
-        String[] pokemonsIniciales = {"Charmander", "Bulbasur", "Squirtle"};
-        this.nombre = pokemonsIniciales[rd.nextInt(0,3)];
-        this.ps = rd.nextInt(50,201);
-        this.attk = rd.nextInt(20,201);
-        this.shiny = rd.nextBoolean();
     }
+
+    public Pokemon(String alias) {
+          setAlias(alias);
+    }
+
+    public Pokemon(String nombre, int ps, int attk, String alias) {
+        setNombre(nombre);
+        setPs(ps);
+        setAttk(attk);
+        setAlias(alias);
+    }
+
 
     public int getPs() {
         return ps;
@@ -29,8 +40,39 @@ public class Pokemon {
         return shiny;
     }
 
+    private void setPs(int ps) {
+        if ((ps > 0) && (ps < 700))
+            this.ps = ps;
+        else {
+            System.out.println("Cantidad de ps inválida");
+        }
+    }
+    private void setAttk(int attk) {
+        if ((attk > 0) && (attk < 500))
+            this.attk = attk;
+        else {
+            System.out.println("Cantidad de attk inválida");
+        }
+    }
+
+    private void setNombre(String nombre) {
+        String[] pokemonsIniciales = {"Charmander", "Bulbasur", "Squirtle"};
+        List<String> pokemonsList = new ArrayList<>(Arrays.asList(pokemonsIniciales));
+        if (pokemonsList.contains(nombre)){
+            this.nombre = nombre;
+        }
+    }
+
+    public void setAlias(String alias) {
+        if ((alias != null) && (!alias.isEmpty())&& (alias.length()<=50))
+            this.alias = alias;
+        else
+            System.out.println("Alias inválido. Use textos de hasta 50 caracteres");
+    }
+
     public void saludar(){
         System.out.println("Soy el pokemon " + nombre + " y tengo de vida " +
-                ps + " y tengo de ataque " + attk + " y son shiny? " + shiny);
+                ps + " y tengo de ataque " + attk + " y son shiny? " + shiny +
+                " y mi alias actual es " + alias);
     }
 }

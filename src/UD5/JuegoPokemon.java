@@ -2,6 +2,7 @@ package UD5;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.Scanner;
 
 public class JuegoPokemon {
@@ -11,6 +12,9 @@ public class JuegoPokemon {
         int opcion = 0;
         for (int i = 0; i < 50; i++) {
             Pokemon pokemonNuevo = new Pokemon();
+            //Pokemon pokemonTodosLosAtributosMal = new Pokemon("Nombre invalido",1000,1000,null);
+            //pokemonTodosLosAtributosMal.setNombre() no es accesible, porque es private
+            pokemonNuevo.setAlias("Pokemon" + i);
             pokemonNuevo.saludar();
             System.out.println(pokemonNuevo.getPs() + " - " + pokemonNuevo.isShiny());
 
@@ -58,11 +62,25 @@ public class JuegoPokemon {
     }
 
     private static void encontrarMasFuerte(List<Pokemon> misPokemon) {
-        
+        //recorrido del arraylist misPokemon con max ps
+        int max = 0;
+        for (Pokemon pokemon:misPokemon){
+            if (pokemon.getPs()>max){
+                max++;
+            }
+        }
+        System.out.println("El pokemon más fuerte tiene " + max);
     }
 
     private static void contarShiny(List<Pokemon> misPokemon) {
-        
+        //recorrido del arraylist misPokemon con cuenta
+        int cuenta = 0;
+        for (Pokemon pokemon:misPokemon){
+            if (pokemon.isShiny()){
+                cuenta++;
+            }
+        }
+        System.out.println("Tenemos " + cuenta + " pokemons shynies");
     }
 
     private static void saludar(List<Pokemon> misPokemon) {
