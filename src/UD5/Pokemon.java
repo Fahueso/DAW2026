@@ -7,9 +7,11 @@ import java.util.Random;
 
 public class Pokemon {
     Random rd = new Random();
-    String[] pokemonsIniciales = {"Charmander", "Bulbasur", "Squirtle"};
+    final String[] POKEMONS_INICIALES = {"Charmander", "Bulbasur", "Squirtle"};
+    final int PSMAX = 700;
+    final int ATTKMAX = 500;
 
-    private String nombre = pokemonsIniciales[rd.nextInt(0,3)];;
+    private String nombre = POKEMONS_INICIALES[rd.nextInt(0,3)];;
     private int ps =  rd.nextInt(50,201);
     private int attk = rd.nextInt(20,201);
     private boolean shiny = rd.nextBoolean();
@@ -41,14 +43,14 @@ public class Pokemon {
     }
 
     private void setPs(int ps) {
-        if ((ps > 0) && (ps < 700))
+        if ((ps > 0) && (ps < PSMAX))
             this.ps = ps;
         else {
             System.out.println("Cantidad de ps inválida");
         }
     }
     private void setAttk(int attk) {
-        if ((attk > 0) && (attk < 500))
+        if ((attk > 0) && (attk < ATTKMAX))
             this.attk = attk;
         else {
             System.out.println("Cantidad de attk inválida");
