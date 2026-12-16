@@ -67,4 +67,22 @@ public class Entrenador {
             this.genero = "Genero" + rd.nextInt(100000);
         }
     }
+
+    public void capturarPokemon(){
+        cantidadPokemon++;
+    }
+
+    public void luchar() {
+        nivel++;
+        cantObjetos++;
+    }
+
+    public void descartarPokemon(){
+        if (cantidadPokemon>0)
+            cantidadPokemon--;
+    }
+    public void regalarObjeto(){
+        if (cantObjetos>0)
+            cantObjetos--;
+    }
 }
