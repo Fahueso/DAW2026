@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Random;
 
 public class Pokemon {
-    Random rd = new Random();
+    private static final Random rd = new Random();
     final String[] POKEMONS_INICIALES = {"Charmander", "Bulbasur", "Squirtle"};
     final int PSMAX = 700;
     final int ATTKMAX = 500;
