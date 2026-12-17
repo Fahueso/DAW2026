@@ -7,9 +7,9 @@ import java.util.Random;
 
 public class Pokemon {
     private static final Random rd = new Random();
-    final String[] POKEMONS_INICIALES = {"Charmander", "Bulbasur", "Squirtle"};
-    final int PSMAX = 700;
-    final int ATTKMAX = 500;
+    private static final String[] POKEMONS_INICIALES = {"Charmander", "Bulbasur", "Squirtle"};
+    private static final int PSMAX = 700;
+    private static final int ATTKMAX = 500;
 
     private String nombre = POKEMONS_INICIALES[rd.nextInt(0,3)];;
     private int ps =  rd.nextInt(50,201);
@@ -76,5 +76,16 @@ public class Pokemon {
         System.out.println("Soy el pokemon " + nombre + " y tengo de vida " +
                 ps + " y tengo de ataque " + attk + " y son shiny? " + shiny +
                 " y mi alias actual es " + alias);
+    }
+
+    @Override
+    public String toString() {
+        return "Pokemon{" +
+                "nombre='" + nombre + '\'' +
+                ", ps=" + ps +
+                ", attk=" + attk +
+                ", shiny=" + shiny +
+                ", alias='" + alias + '\'' +
+                '}';
     }
 }
