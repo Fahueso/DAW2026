@@ -1,14 +1,11 @@
 package UD5;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 public class Entrenador {
     private static final Random rd = new Random();
     private static int contadorEntrenadores = 0;
-    private final List<String> EQUIPOS = new ArrayList(Arrays.asList(new String[]{"Rojo", "Azul", "Amarillo"}));
+    private static final List<String> EQUIPOS = new ArrayList(Arrays.asList(new String[]{"Rojo", "Azul", "Amarillo"}));
     private int id;
     private String nombre;
     private int cantidadPokemon = 1;
@@ -96,5 +93,30 @@ public class Entrenador {
     public void regalarObjeto(){
         if (cantObjetos>0)
             cantObjetos--;
+    }
+
+    @Override
+    public String toString() {
+        return "Entrenador{" +
+                "id=" + id +
+                ", nombre='" + nombre + '\'' +
+                ", cantidadPokemon=" + cantidadPokemon +
+                ", genero='" + genero + '\'' +
+                ", nivel=" + nivel +
+                ", cantObjetos=" + cantObjetos +
+                ", equipo='" + equipo + '\'' +
+                "}\n";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Entrenador that = (Entrenador) o;
+        return id == that.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 }

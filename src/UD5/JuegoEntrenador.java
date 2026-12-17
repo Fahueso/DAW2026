@@ -1,26 +1,31 @@
 package UD5;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class JuegoEntrenador {
 
     public static void main(String[] args) {
+        List<Entrenador> equipo = new ArrayList<>();
         Entrenador yo = new Entrenador("Alfonso", "Masculino", "Azul");
         yo.capturarPokemon();
         yo.luchar();
         yo.descartarPokemon();
         yo.regalarObjeto();
         for (int i=0;i<50;i++) {
-            Entrenador otros = new Entrenador("Alfonso", "Masculino", "Azul");
-            otros.capturarPokemon();
-            otros.luchar();
-            otros.descartarPokemon();
-            otros.regalarObjeto();
+            Entrenador nuevo = new Entrenador("Alfonso", "Masculino", "Azul");
+            equipo.add(nuevo);
         }
-        System.out.println(
-                yo.getNombre() + " - " + yo.getEquipo() + " - " + yo.getCantidadPokemon() + " - " +
-                        yo.getNivel() + " - " + yo.getCantObjetos() + " - " + yo.getId() + " - " +
-                        Entrenador.getContadorEntrenadores());
-        //imprimirá Alfonso - Azul - 1 - 2 - 0 - 1 - 51, porque fue el entrenador primero, y en total
-        //se crearon 51
+        System.out.println(yo);
+        System.out.println(equipo);
+        System.out.println(Entrenador.getContadorEntrenadores());
+        System.out.println(equipo.get(0) == equipo.get(1));
+        System.out.println(equipo.get(0).equals(equipo.get(1)));
+
+        System.out.println(equipo.contains(yo));
+        equipo.remove(yo);
+        System.out.println(equipo.size());
+        System.out.println(equipo.indexOf(yo));
 
     }
 }

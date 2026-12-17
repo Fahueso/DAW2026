@@ -86,6 +86,7 @@ public class JuegoPokemon {
     private static void saludar(List<Pokemon> misPokemon) {
         for (Pokemon p:misPokemon) {
             p.saludar();
+            //System.out.println(p);
         }
     }
 
