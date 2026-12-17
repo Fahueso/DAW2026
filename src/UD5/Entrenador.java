@@ -7,7 +7,9 @@ import java.util.Random;
 
 public class Entrenador {
     private static final Random rd = new Random();
+    private static int contadorEntrenadores = 0;
     private final List<String> EQUIPOS = new ArrayList(Arrays.asList(new String[]{"Rojo", "Azul", "Amarillo"}));
+    private int id;
     private String nombre;
     private int cantidadPokemon = 1;
     private String genero;
@@ -24,6 +26,16 @@ public class Entrenador {
             this.equipo = equipo;
         else
             this.equipo = EQUIPOS.get(rd.nextInt(3));
+
+        id= ++contadorEntrenadores;
+    }
+
+    public static int getContadorEntrenadores() {
+        return contadorEntrenadores;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public String getNombre() {
