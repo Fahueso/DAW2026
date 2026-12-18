@@ -37,11 +37,12 @@ public class Pokemon {
     }
 
     public Pokemon (Pokemon copia){
-        this.nombre = copia.nombre;
-        this.ps = copia.ps;
-        this.attk = copia.attk;
+        setNombre(copia.nombre); //podría ser this.nombre = copia.nombre
+        setPs(copia.ps);
+        setAttk(copia.attk);
         this.shiny = copia.shiny;
-        this.alias = copia.alias + "-copia";
+        setAlias(copia.alias + "-copia"); //cuidado sin set podría fallar por > 50
+
 
     }
 
