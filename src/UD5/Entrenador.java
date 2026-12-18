@@ -27,6 +27,12 @@ public class Entrenador {
         id= ++contadorEntrenadores;
     }
 
+    public Entrenador (Entrenador copia){
+        this(copia.nombre + "-clon", copia.genero, copia.equipo);
+        this.nivel = copia.nivel;
+    }
+
+
     public static int getContadorEntrenadores() {
         return contadorEntrenadores;
     }

@@ -10,8 +10,14 @@ public class JuegoEntrenador {
         Entrenador yo = new Entrenador("Alfonso", "Masculino", "Azul");
         yo.capturarPokemon();
         yo.luchar();
-        yo.descartarPokemon();
-        yo.regalarObjeto();
+
+
+
+        Entrenador miclon = new Entrenador(yo);
+
+        System.out.println(yo);
+        System.out.println(miclon);
+
         for (int i=0;i<50;i++) {
             Entrenador nuevo = new Entrenador("Alfonso", "Masculino", "Azul");
             equipo.add(nuevo);
