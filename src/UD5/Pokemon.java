@@ -26,12 +26,24 @@ public class Pokemon {
     }
 
     public Pokemon(String nombre, int ps, int attk, String alias) {
-        setNombre(nombre);
-        setPs(ps);
-        setAttk(attk);
+        this(nombre, ps, attk); //codigo que invoca a otro constructor
         setAlias(alias);
     }
 
+    public Pokemon(String nombre, int ps, int attk) {
+        setNombre(nombre);
+        setPs(ps);
+        setAttk(attk);
+    }
+
+    public Pokemon (Pokemon copia){
+        this.nombre = copia.nombre;
+        this.ps = copia.ps;
+        this.attk = copia.attk;
+        this.shiny = copia.shiny;
+        this.alias = copia.alias + "-copia";
+
+    }
 
     public int getPs() {
         return ps;

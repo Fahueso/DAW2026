@@ -7,6 +7,13 @@ import java.util.Scanner;
 
 public class JuegoPokemon {
     static void main() {
+        Pokemon original = new Pokemon();
+        Pokemon copia = new Pokemon(original);
+
+        original.saludar();
+        copia.saludar();
+
+
         List<Pokemon> misPokemon = new ArrayList<>();
         Scanner sc = new Scanner(System.in);
         int opcion = 0;
