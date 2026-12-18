@@ -40,7 +40,7 @@ public class Pokemon {
         setNombre(copia.nombre); //podría ser this.nombre = copia.nombre
         setPs(copia.ps);
         setAttk(copia.attk);
-        this.shiny = copia.shiny;
+        this.shiny = copia.shiny; //deberíamos haber programado el setShiny
         setAlias(copia.alias + "-copia"); //cuidado sin set podría fallar por > 50
 
 
