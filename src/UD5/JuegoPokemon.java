@@ -6,30 +6,21 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class JuegoPokemon {
+
     static void main() {
-        Pokemon original = new Pokemon();
-        Pokemon copia = new Pokemon(original);
-
-        original.saludar();
-        copia.saludar();
-
 
         List<Pokemon> misPokemon = new ArrayList<>();
         Scanner sc = new Scanner(System.in);
         int opcion = 0;
         for (int i = 0; i < 50; i++) {
             Pokemon pokemonNuevo = new Pokemon();
-            //Pokemon pokemonTodosLosAtributosMal = new Pokemon("Nombre invalido",1000,1000,null);
-            //pokemonTodosLosAtributosMal.setNombre() no es accesible, porque es private
             pokemonNuevo.setAlias("Pokemon" + i);
-            pokemonNuevo.saludar();
-            System.out.println(pokemonNuevo.getPs() + " - " + pokemonNuevo.isShiny());
-
             misPokemon.add(pokemonNuevo);
         }
         do{
             imprimirMenu();
             opcion = sc.nextInt();
+            sc.nextLine();
             switch (opcion){
                 case 1:
                     contarShiny(misPokemon);
@@ -41,7 +32,7 @@ public class JuegoPokemon {
                     eliminarMasDebil(misPokemon, sc);
                     break;
                 case 4:
-                    anadirNuevo(misPokemon);
+                    anadirNuevo(misPokemon, sc);
                     break;
                 case 5:
                     saludar(misPokemon);
@@ -60,12 +51,38 @@ public class JuegoPokemon {
 
     }
 
-    private static void anadirNuevo(List<Pokemon> misPokemon) {
+    private static void anadirNuevo(List<Pokemon> misPokemon, Scanner sc) {
+        System.out.println("Dime el nombre");
+        String nombre = sc.nextLine();
+        System.out.println("Dime el ps");
+        int ps = sc.nextInt();
+        sc.nextLine();
+        System.out.println("Dime el attk");
+        int attk = sc.nextInt();
+        sc.nextLine();
+        System.out.println("Dime el alias");
+        String alias = sc.nextLine();
+        misPokemon.add(new Pokemon(nombre, ps, attk,alias));
         
     }
 
     private static void eliminarMasDebil(List<Pokemon> misPokemon, Scanner sc) {
-        
+        if (!misPokemon.isEmpty()){
+            Pokemon debil =misPokemon.getFirst();
+            for (Pokemon p:misPokemon){
+                if (p.getPs()< debil.getPs()){
+                    debil = p;
+                }
+            }
+            System.out.println("Desea eliminar a " + debil + "? (s/n)");
+            String respuesta = sc.nextLine();
+            if (respuesta.equalsIgnoreCase("S")) {
+                misPokemon.remove(debil);
+                System.out.println("Pokemon eliminado");
+            }
+        } else {
+            System.out.println("Lista de pokemons estaba vacía");
+        }
     }
 
     private static void encontrarMasFuerte(List<Pokemon> misPokemon) {
@@ -73,7 +90,7 @@ public class JuegoPokemon {
         int max = 0;
         for (Pokemon pokemon:misPokemon){
             if (pokemon.getPs()>max){
-                max++;
+                max= pokemon.getPs();
             }
         }
         System.out.println("El pokemon más fuerte tiene " + max);
